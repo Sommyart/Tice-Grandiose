@@ -35,15 +35,6 @@
 </header>
 
 <main>
-<!-- Opening. Two orders to compare: the intro first (default), or add ?first=queens to open with Tice Queens. -->
-<section class="intro" id="intro">
-  <div class="introText">
-    <h1>Tice Grandiose,<br>a story of corals.</h1>
-    <p>Red-carpet, pageant and bridal gowns, designed and made by hand in Port Harcourt.</p>
-  </div>
-  <img src="media/corals.webp" width="1444" height="1808" alt="Coral beads stitched across a black jacket, worn with a coral necklace and a wide coral-beaded hat" fetchpriority="high">
-</section>
-
 <section class="queens" id="queens">
   <div class="qHead">
     <h2>Tice Queens</h2>
@@ -58,7 +49,14 @@
     <a class="btn solid" href="#consultation">Become a Tice Queen</a>
   </div>
 </section>
-<script>if (new URLSearchParams(location.search).get('first') === 'queens') document.querySelector('main').prepend(document.getElementById('queens'));</script>
+
+<section class="intro" id="intro">
+  <div class="introText">
+    <h1>Tice Grandiose,<br>a story of corals.</h1>
+    <p>Red-carpet, pageant and bridal gowns, designed and made by hand in Port Harcourt.</p>
+  </div>
+  <img src="media/corals.webp" width="1444" height="1808" alt="Coral beads stitched across a black jacket, worn with a coral necklace and a wide coral-beaded hat" loading="lazy">
+</section>
 
 <section class="him" id="heritage-in-motion">
   <div class="himHead">

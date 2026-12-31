@@ -20,4 +20,4 @@ Then open http://localhost:8000.
 
 The queens are listed in `QUEENS` at the top of `site.js`; each needs a 9:14 photo in `media/`. `MORE_QUEENS` holds women named in the press whose photos have not been supplied or approved yet.
 
-The page opens with the coral intro, then Tice Queens. Add `?first=queens` to the address to see Tice Queens first. Once an order is chosen, put the two sections in that order in `index.html` and delete the one-line script below them.
+The page opens with Tice Queens, then the coral intro, then the collections.
