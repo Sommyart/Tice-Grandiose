@@ -15,6 +15,7 @@
 <meta property="og:image" content="https://tice-grandiose.vercel.app/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try { const t = localStorage.theme; if (t === 'light') { document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = '#ffffff'; } } catch {}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -30,6 +31,7 @@
   <nav id="menu" aria-label="Main">
     <a href="#queens">Tice Queens</a><a href="#lookbook">Lookbook</a><a href="#atelier">The Atelier</a><a href="#press">Press</a>
   </nav>
+  <button type="button" id="themeBtn" aria-label="Switch to the light theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.25a8.75 8.75 0 0 1 0 17.5z" fill="currentColor"/></svg></button>
   <a class="btn solid" id="book" href="#consultation" aria-label="Book a private consultation">Book</a>
   <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
@@ -38,7 +40,8 @@
 <section class="queens" id="queens">
   <div class="qHead">
     <h2>Tice Queens</h2>
-    <p>Women who wore Tice Grandiose to the crown, the world stage and the red carpet.</p>
+    <div class="qText"><p>Women who wore Tice Grandiose to the crown, the world stage and the red carpet.</p>
+    <button type="button" id="calmBtn">Pause motion</button></div>
   </div>
   <ul id="crowned"></ul>
   <div class="qMore">
@@ -51,7 +54,7 @@
 </section>
 
 <section class="intro" id="intro">
-  <div class="introText">
+  <div class="introText"><canvas id="beads" aria-hidden="true"></canvas>
     <h1>Tice Grandiose,<br>a story of corals.</h1>
     <p>Red-carpet, pageant and bridal gowns, designed and made by hand in Port Harcourt.</p>
   </div>
