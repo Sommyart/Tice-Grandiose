@@ -15,20 +15,20 @@ const CONFIG = {
 const HIM = look => `Look ${look}, Heritage in Motion collection`, MADAM = 'Millinery @madametitimillinery. Beauty @krixttyhachi_artistry. Photography @kayodeadesina_.';
 const PIECES = [
   {id:'miss-charm', t:'Miss Charm 2026, the Bronze Gown', c:'Pageant & Bridal', n:3, d:'Bronze beaded mermaid with falling crystal fringe'},
-  {id:'odi-iche', t:'Ọdị Iché', c:'Collections', n:4, d:'Coral-beaded black jacket over a black mermaid skirt', w:HIM(1), k:'Muse @mmaette. ' + MADAM},
+  {id:'odi-iche', t:'Ọdị Iché', c:'Collections', n:4, d:'Coral-beaded black jacket over a black mermaid skirt', look:1, full:1, w:HIM(1), k:'Muse @mmaette. ' + MADAM},
   {id:'princess-onums', t:'Princess Onums in Coral and Gold', c:'Red Carpet', n:3, d:'Coral beadwork over a gold column', film:true},
   {id:'agbenu', t:'Agbenu', c:'Red Carpet', n:4, d:'Idoma-inspired, in obsidian black and crimson, for the AMVCA Cultural Night'},
   {id:'sophia', t:'Bride Sophia, the Wedding Gown', c:'Pageant & Bridal', n:5, d:'High-necked lace mermaid with a full-length veil'},
-  {id:'ojiugo', t:'Ọjíúgó', c:'Collections', n:3, d:'Orange beaded bodice over a white beaded column', w:HIM(2), k:'Muse @ugo_isaac_. ' + MADAM},
+  {id:'ojiugo', t:'Ọjíúgó', c:'Collections', n:3, d:'Orange beaded bodice over a white beaded column', look:2, full:1, w:HIM(2), k:'Muse @ugo_isaac_. ' + MADAM},
   {id:'regal', t:'A Study in Regal Extravagance', c:'Red Carpet', n:3, d:'Royal purple, black, emerald and gold, with butterfly embellishments', film:true},
-  {id:'ochioranwanyioma', t:'Ọchịọrànwányịọmà', c:'Collections', n:3, d:'Coral and white striped beading, neck to knee', w:HIM(3), k:'Muse @mmaette. ' + MADAM},
+  {id:'ochioranwanyioma', t:'Ọchịọrànwányịọmà', c:'Collections', n:3, d:'Coral and white striped beading, neck to knee', look:3, full:3, w:HIM(3), k:'Muse @mmaette. ' + MADAM},
   {id:'augustina', t:'Miss Charm 2026, the Fuchsia Gown', c:'Pageant & Bridal', n:3, d:'Crystal embellishment, organza sleeves and a flowing train, for Augustina of Nigeria', film:true},
   {id:'evi', t:'Star at the Premiere of Evi', c:'Red Carpet', n:2, d:'Amber, coral and deep ember, with trailing tulle'},
-  {id:'agha', t:'Agha', c:'Collections', n:3, d:'Beaded floral jacket in deep red over black trousers', w:HIM(4), k:'Muse @ugo_isaac_. ' + MADAM},
+  {id:'agha', t:'Agha', c:'Collections', n:3, d:'Beaded floral jacket in deep red over black trousers', look:4, full:1, w:HIM(4), k:'Muse @ugo_isaac_. ' + MADAM},
   {id:'lady-in-red', t:'Lady in Red', c:'Red Carpet', n:3, d:'Beaded bodice and sweeping red drapery'},
   {id:'sophia-reception', t:'Bride Sophia, the First Reception Dress', c:'Pageant & Bridal', n:3, d:'Crystal halter bodice with a draped satin rose', film:true},
   {id:'gilded', t:'Gilded in Grandeur', c:'Red Carpet', n:3, d:'Gold fringe, a blue and gold bodice and burgundy flowers'},
-  {id:'oche-eze', t:'Ọché Èzé', c:'Collections', n:3, d:'White dress with coral embroidery through the bodice', w:HIM(5), k:'Muse @mmaette. ' + MADAM},
+  {id:'oche-eze', t:'Ọché Èzé', c:'Collections', n:3, d:'White dress with coral embroidery through the bodice', look:5, full:1, w:HIM(5), k:'Muse @mmaette. ' + MADAM},
   {id:'pamilerin', t:'Pamilerin at the Children of Blood and Bone Premiere', c:'Red Carpet', n:4, d:'Mirror-tile corset mermaid, worn in Lagos'},
   {id:'miss-icon', t:'Miss Icon Africa', c:'Pageant & Bridal', n:3, d:'Pearl halter bodice, gold fringe and a satin train', film:true},
   {id:'red-train', t:'Red Beaded Gown with Train', c:'Red Carpet', n:4, d:'Red beaded column with a sweeping satin train'},
@@ -52,6 +52,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.cont
 matchMedia('(min-width:761px)').addEventListener('change', () => setMenu(false));
 
 /* ---------- Lookbook ---------- */
+/* The featured collection: every piece with a look number, in order */
+$('looks').innerHTML = PIECES.filter(p => p.look).sort((a, b) => a.look - b.look).map(p => `<li><button data-open="${p.id}" aria-haspopup="dialog" aria-label="Open the ${p.t} gallery"><span class="frame"><img loading="lazy" src="media/${p.id}-${p.full}.webp" width="1200" height="1500" alt=""></span><b>${p.t}</b></button></li>`).join('');
 const holds = p => (p.film ? 'Film and ' : '') + `${p.n} photos`;
 $('grid').innerHTML = PIECES.map(p => `<li data-c="${p.c.replace('&','&amp;')}"><button class="media" data-open="${p.id}" aria-haspopup="dialog" aria-label="Open the ${p.t} gallery. ${holds(p)}">${p.video
   ? `<video src="${p.video}" poster="${p.img}" muted loop playsinline preload="none"></video>`
@@ -195,7 +197,7 @@ function inquire(id) {
   $('o5').checked = true; $('piece').value = id; say('occasion', ''); show(0);
   $('consultation').scrollIntoView(); sets[0].querySelector('legend').focus({preventScroll:true});
 }
-$('grid').addEventListener('click', e => {
+document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'), b = e.target.closest('.ask');
   if (o) openBox(o.dataset.open, o); else if (b) inquire(b.dataset.id);
 });
