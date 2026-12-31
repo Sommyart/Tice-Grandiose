@@ -105,6 +105,7 @@ h1{font-size:clamp(46px,5.9vw,98px)}
 .card{max-width:1180px;margin:auto;background:var(--white);display:grid;grid-template-columns:5fr 7fr;border-radius:1px}
 aside{background:var(--off);padding:clamp(28px,4.4vw,64px)}
 aside h2{font-size:clamp(37px,3.7vw,50px)}aside>p{margin-top:18px;color:var(--slate);max-width:26em}
+.direct{margin-top:40px}.direct h3{font-size:26px}.direct p{margin-top:8px;display:grid;justify-items:start}.direct a{padding:9px 0;text-underline-offset:5px;text-decoration-thickness:1px}
 #pieceImg{width:132px;aspect-ratio:3/4;object-fit:cover;margin-top:32px}
 dl{margin-top:28px}dl div{padding:12px 0;border-top:1px solid #dcdcdc}dt{font-size:13px;color:var(--slate)}dd{font-weight:500;overflow-wrap:anywhere}
 form,#done{padding:clamp(28px,4.4vw,64px);display:flex;flex-direction:column;min-height:590px}

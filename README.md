@@ -4,7 +4,7 @@ Showroom and consultation website for Tice Grandiose, Heritage Demi Couture, Por
 
 ## Everyday changes
 
-- **WhatsApp number or form address:** edit `CONFIG` at the top of `site.js`. While `preview` is true the form sends nothing and says so. With `preview:false` and neither set, it ends with a copyable request and a link to Instagram.
+- **WhatsApp number or form address:** edit `CONFIG` at the top of `site.js`. The WhatsApp and phone links beside the form and in the footer are written in `index.html`, so change them there too. While `preview` is true the form sends nothing and says so. With `preview:false`, the form ends with a button that opens WhatsApp with the request written out. With no number or form address set, it ends with a copyable request and a link to Instagram.
 - **Going official:** set `preview:false` in `site.js`, remove the `robots` line in `index.html` and the `X-Robots-Tag` rule in `vercel.json`, and change the concept line in the footer.
 - **Lookbook pieces:** edit `PIECES` in `site.js`. Each piece needs a 3:4 card picture `media/<id>.webp` (1080 x 1440) and gallery photos `media/<id>-1.webp`, `-2.webp` and so on, with `n` set to how many. For a film, add `film:true`, `<id>.mp4` (card loop, 3:4), `<id>-film.mp4` and `<id>-film.webp`.
 - **Text:** edit `index.html`.
