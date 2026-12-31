@@ -5,6 +5,7 @@
 <title>Tice Grandiose | Heritage Demi Couture</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Bespoke red-carpet, pageant and bridal gowns handcrafted by Tice Grandiose in Port Harcourt, Nigeria.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap">
@@ -53,10 +54,10 @@
 </section>
 
 <section class="atelier" id="atelier">
-  <figure class="portrait"><img loading="lazy" src="media/portrait.webp" width="1100" height="1216" alt="Portrait of a man in a white fedora and a hand-studded sleeveless top, looking down in profile"></figure>
+  <figure class="portrait"><img loading="lazy" src="media/portrait.webp" width="1100" height="1216" alt="Justice Frank Chinedu in a white fedora and a hand-studded sleeveless top, looking down in profile"><figcaption>Justice Frank Chinedu<span>Creative Director</span></figcaption></figure>
   <div class="story">
     <h2>One designer, from first sketch to final stitch.</h2>
-    <p>Tice Grandiose is a one-man house in Port Harcourt. The Creative Director who takes your measurements is the one who drafts your pattern, cuts your cloth and sews the embellishment by hand.</p>
+    <p>Tice Grandiose is the one-man house of Justice Frank Chinedu in Port Harcourt. The Creative Director who takes your measurements is the one who drafts your pattern, cuts your cloth and sews the embellishment by hand.</p>
     <h3>An eye for structure</h3>
     <p>Every piece starts with its silhouette. Structural patterns and carefully chosen fabrics give a gown its shape before a single bead goes on.</p>
     <h3>Heritage, close to home</h3>
@@ -157,11 +158,27 @@
 </section>
 </main>
 
+<dialog id="box" aria-labelledby="boxT">
+  <button type="button" id="boxX">Close</button>
+  <div id="stage"></div>
+  <div class="boxInfo">
+    <h2 id="boxT"></h2>
+    <p id="boxW"></p>
+    <p id="boxD"></p>
+    <p id="boxK"></p>
+    <button type="button" class="btn solid" id="boxAsk">Inquire About This Piece</button>
+  </div>
+  <div class="boxNav">
+    <div class="turn"><button type="button" id="prev">Previous</button><span id="boxNo" role="status"></span><button type="button" id="nextP">Next</button></div>
+    <div id="thumbs"></div>
+  </div>
+</dialog>
+
 <footer>
   <a class="brand" href="#top" aria-label="Tice Grandiose, back to top"><span class="mono"><svg><use href="#tg"/></svg></span><span class="word">Tice Grandiose</span></a>
   <p>Port Harcourt, Nigeria</p>
   <nav aria-label="Social"><a href="https://www.instagram.com/ticegrandiose_/">Instagram @ticegrandiose_</a><a id="fb" href="#">Facebook</a></nav>
-  <p class="copy">© <span id="yr">2026</span> Tice Grandiose. All rights reserved.</p>
+  <p class="copy">Concept preview, made to show the brand. Not yet the official Tice Grandiose website. <span>© <span id="yr">2026</span> Tice Grandiose</span></p>
 </footer>
 <script src="site.js"></script>
 </body>
