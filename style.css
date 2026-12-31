@@ -128,3 +128,4 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 32px}footer nav a{padding:11px 0;
 }
 @media(max-width:480px){.press ul{grid-template-columns:1fr;gap:26px}.press a{max-width:none}.two{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(min-aspect-ratio:16/10) and (min-width:761px){.hero img{object-fit:contain;object-position:100% 100%}}
