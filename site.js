@@ -4,7 +4,7 @@ const CONFIG = {
   preview: true,       // concept preview: the form sends nothing. Set to false when the brand takes the site over
   whatsapp: '',        // the atelier's number, digits only with country code, e.g. '234XXXXXXXXXX'
   formEndpoint: '',    // optional: a URL that accepts the request as a JSON POST
-  instagram: 'https://www.instagram.com/ticegrandiose_/',
+  instagram: 'https://www.instagram.com/houseof_tg/',
   facebook: 'https://www.facebook.com/ticegrandiose'
 };
 
@@ -166,7 +166,7 @@ function finish(focus) {
   else if (CONFIG.formEndpoint) $('doneP').textContent = 'Your request is with the atelier. The designer will reply by WhatsApp or email to arrange your consultation.';
   else if (CONFIG.whatsapp) { $('doneP').textContent = 'Your request is ready. Send it on WhatsApp and the designer will reply there to arrange your consultation.'; link('Send on WhatsApp', `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message())}`, 'dark'); }
   else {
-    $('doneP').textContent = 'Your request is ready. Copy it and send it to @ticegrandiose_ on Instagram to arrange your consultation.';
+    $('doneP').textContent = 'Your request is ready. Copy it and send it to @houseof_tg on Instagram to arrange your consultation.';
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn dark'; b.textContent = 'Copy request';
     b.onclick = async () => { try { await navigator.clipboard.writeText(message()); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('msg')); b.textContent = 'Selected, now copy it'; } };
     act.append(b); link('Open Instagram', CONFIG.instagram, 'line');
