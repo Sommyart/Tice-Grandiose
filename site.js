@@ -23,6 +23,7 @@ const PIECES = [
   {id:'regal', t:'A Study in Regal Extravagance', c:'Red Carpet', n:3, d:'Royal purple, black, emerald and gold, with butterfly embellishments', film:true},
   {id:'ochioranwanyioma', t:'Ọchịọrànwányịọmà', c:'Collections', n:3, d:'Coral and white striped beading, neck to knee', look:3, full:3, w:HIM(3), k:'Muse @mmaette. ' + MADAM},
   {id:'augustina', t:'Miss Charm 2026, the Fuchsia Gown', c:'Pageant & Bridal', n:3, d:'Crystal embellishment, organza sleeves and a flowing train, for Augustina of Nigeria', film:true},
+  {id:'christabel', t:'Christabel’s National Costume', c:'Pageant & Bridal', n:4, d:'Beaded bodice, sculpted satin sleeves and strings of pearl, worn for Zimbabwe by Miss Port Harcourt City 2026', film:true},
   {id:'evi', t:'Star at the Premiere of Evi', c:'Red Carpet', n:2, d:'Amber, coral and deep ember, with trailing tulle'},
   {id:'agha', t:'Agha', c:'Collections', n:3, d:'Beaded floral jacket in deep red over black trousers', look:4, full:1, w:HIM(4), k:'Muse @ugo_isaac_. ' + MADAM},
   {id:'lady-in-red', t:'Lady in Red', c:'Red Carpet', n:3, d:'Beaded bodice and sweeping red drapery'},
@@ -38,13 +39,28 @@ const PIECES = [
 ].map(p => ({...p, img:`media/${p.id}.webp`, video:p.film && `media/${p.id}.mp4`,
   set:[...(p.film ? [{film:`media/${p.id}-film.mp4`, src:`media/${p.id}-film.webp`}] : []), ...Array.from({length:p.n}, (_, i) => ({src:`media/${p.id}-${i+1}.webp`}))]}));
 
+/* ---------- Tice Queens ----------
+   name, title, photo (media/<img>.webp, 9:14) and the lookbook piece her card opens.
+   Titles come from the brand's own captions, except Augustina's year (her sash) and Top 12, which is from conandaily.com's Miss Charm 2026 results. */
+const QUEENS = [
+  {name:'Augustina Augustine', title:'Miss Charm Nigeria 2026, Top 12 in Vietnam', img:'queen-augustina', open:'miss-charm'},
+  {name:'Pamilerin Ayodeji', title:'World premiere of Children of Blood and Bone', img:'queen-pamilerin', open:'pamilerin'},
+  {name:'Christabel', title:'Miss Port Harcourt City 2026', img:'queen-christabel', open:'christabel'},
+  {name:'Miss Icon Africa', title:'In a bespoke pearl and gold gown', img:'queen-icon', open:'miss-icon'}
+];
+/* Named in the press as wearing Tice Grandiose. Move one up to QUEENS once there is an approved photo. */
+const MORE_QUEENS = [
+  {name:'Angel Emeka', title:'Miss Ideal Nigeria 2025', url:'https://naijatv.ng/miss-ideal-nigeria-2025-angel-emeka-stuns-in-tice-grandioses-black-coral-vinyl-gown-at-2026-amvca/'},
+  {name:'Chiagozie Ezekwe', title:'Miss Environment Nigeria 2025', url:'https://naijatv.ng/nigerias-ezekwe-stuns-in-tice-grandiose-masterpiece-at-miss-environment-sash-ceremony/'},
+  {name:'Mercy Babajide', title:'Miss Aura Nigeria 2025', url:'https://naijatv.ng/mercy-babajide-miss-aura-nigeria-2025-radiates-timeless-elegance-as-she-celebrates-30th-birthday/'},
+  {name:'Joy Oranezi', title:'Miss Aura Nigeria 2024', url:'https://naijatv.ng/joy-oranezi-radiates-royal-grace-in-tice-grandiose-birthday-look/'}
+];
+
 const $ = id => document.getElementById(id), all = (s, r=document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Navigation ---------- */
-const bar = $('bar'), menuBtn = $('menuBtn'), root = document.documentElement;
-const onScroll = () => bar.classList.toggle('on', scrollY > 40);
-addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const menuBtn = $('menuBtn'), root = document.documentElement;
 const setMenu = o => { root.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o); menuBtn.textContent = o ? 'Close' : 'Menu'; };
 menuBtn.addEventListener('click', () => setMenu(!root.classList.contains('open')));
 $('menu').addEventListener('click', e => e.target.closest('a') && setMenu(false));
@@ -52,6 +68,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.cont
 matchMedia('(min-width:761px)').addEventListener('change', () => setMenu(false));
 
 /* ---------- Lookbook ---------- */
+$('crowned').innerHTML = QUEENS.map(q => `<li><button data-open="${q.open}" aria-haspopup="dialog" aria-label="${q.name}, ${q.title}. Open the gallery"><span class="frame"><img src="media/${q.img}.webp" width="900" height="1400" alt=""></span><b>${q.name}</b><span>${q.title}</span></button></li>`).join('');
+$('more').innerHTML = MORE_QUEENS.map(q => `<li><a href="${q.url}"><b>${q.name}</b><span>${q.title}</span></a></li>`).join('');
 /* The featured collection: every piece with a look number, in order */
 $('looks').innerHTML = PIECES.filter(p => p.look).sort((a, b) => a.look - b.look).map(p => `<li><button data-open="${p.id}" aria-haspopup="dialog" aria-label="Open the ${p.t} gallery"><span class="frame"><img loading="lazy" src="media/${p.id}-${p.full}.webp" width="1200" height="1500" alt=""></span><b>${p.t}</b></button></li>`).join('');
 const holds = p => (p.film ? 'Film and ' : '') + `${p.n} photos`;

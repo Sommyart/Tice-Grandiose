@@ -17,7 +17,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="tg" viewBox="0 0 324 190"><path d="M8 53.6C8 28 31 7.5 63 7.5H81C81 33 54 53.6 24 53.6ZM67.4 181.6V66C67.4 33 92 7.5 125 7.5H144C124 20 113 38 113 62V126C113 156 93 181.6 67.4 181.6ZM315.8 7.5H184C151 7.5 125.3 33 125.3 66V123C125.3 156 151 181.6 184 181.6H257C290 181.6 315.9 156 315.9 122C315.9 88 290 61.8 257 61.8H190C190 88 220 107.8 250 107.8C262 107.8 270 112 270 122C270 131 265 135.5 256 135.5H185C176 135.5 171.5 131 171.5 122V68C171.5 58 176 53.7 185 53.7H258C290 53.7 315.8 34 315.8 7.5Z"/></symbol>
   <!-- the leaf cut from the logo's T -->
@@ -27,22 +27,38 @@
 
 <header id="bar">
   <a class="brand" href="#top" aria-label="Tice Grandiose, back to top"><span class="mono"><svg><use href="#tg"/></svg></span><span class="word">Tice Grandiose</span></a>
-  <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" aria-label="Main">
-    <a href="#lookbook">Lookbook</a><a href="#atelier">The Atelier</a><a href="#press">Press</a>
-    <a class="btn solid" href="#consultation">Book Consultation</a>
+    <a href="#queens">Tice Queens</a><a href="#lookbook">Lookbook</a><a href="#atelier">The Atelier</a><a href="#press">Press</a>
   </nav>
+  <a class="btn solid" id="book" href="#consultation" aria-label="Book a private consultation">Book</a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
 <main>
-<section class="hero" id="top">
-  <picture><source media="(max-width:760px)" srcset="media/hero-tall.webp"><img src="media/hero-wide.webp" alt="A bride in profile wearing a high-necked lace mermaid gown, its long train spread across the studio floor" fetchpriority="high"></picture>
-  <div class="heroText">
-    <h1>Heritage.<br>Demi Couture.</h1>
-    <p>Bespoke red-carpet, pageant, and bridal gowns handcrafted by Tice Grandiose.</p>
-    <div class="row"><a class="btn solid" href="#lookbook">Explore the Lookbook</a><a class="btn line" href="#consultation">Book a Private Fitting</a></div>
+<!-- Opening. Two orders to compare: the intro first (default), or add ?first=queens to open with Tice Queens. -->
+<section class="intro" id="intro">
+  <div class="introText">
+    <h1>Tice Grandiose,<br>a story of corals.</h1>
+    <p>Red-carpet, pageant and bridal gowns, designed and made by hand in Port Harcourt.</p>
+  </div>
+  <img src="media/corals.webp" width="1444" height="1808" alt="Coral beads stitched across a black jacket, worn with a coral necklace and a wide coral-beaded hat" fetchpriority="high">
+</section>
+
+<section class="queens" id="queens">
+  <div class="qHead">
+    <h2>Tice Queens</h2>
+    <p>Women who wore Tice Grandiose to the crown, the world stage and the red carpet.</p>
+  </div>
+  <ul id="crowned"></ul>
+  <div class="qMore">
+    <div>
+      <h3>Also dressed by Tice Grandiose</h3>
+      <ul id="more"></ul>
+    </div>
+    <a class="btn solid" href="#consultation">Become a Tice Queen</a>
   </div>
 </section>
+<script>if (new URLSearchParams(location.search).get('first') === 'queens') document.querySelector('main').prepend(document.getElementById('queens'));</script>
 
 <section class="him" id="heritage-in-motion">
   <div class="himHead">
